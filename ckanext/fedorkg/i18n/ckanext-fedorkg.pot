@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ckanext-fedorkg 0.11.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-02 16:29+0200\n"
+"POT-Creation-Date: 2026-11-30 09:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,92 +18,138 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.10.3\n"
 
-#: ckanext/fedorkg/controller.py:32 ckanext/fedorkg/controller.py:40
+#: ckanext/fedorkg/controller.py:37 ckanext/fedorkg/controller.py:45
 msgid ""
 "Your request has been added to the job queue. Check the FedORKG news feed for"
 " updates on the task."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:58
+#: ckanext/fedorkg/controller.py:63
 msgid "The query is malformed. Please, check your syntax."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:62
+#: ckanext/fedorkg/controller.py:67
 msgid "The query cannot be answer by the federation of FedORKG."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:70
+#: ckanext/fedorkg/controller.py:75
 msgid "The default query has been updated successfully."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:72
+#: ckanext/fedorkg/controller.py:77
 msgid "The default query and its name are required."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:79
+#: ckanext/fedorkg/controller.py:84
 msgid ""
 "The query timeout is specified in full seconds. Please, provide input that "
 "can be parsed as an integer."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:87
+#: ckanext/fedorkg/controller.py:92
 msgid "New query timeout set successfully."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:92
+#: ckanext/fedorkg/controller.py:97
 msgid "You need to provide an OpenAI API key."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:98
+#: ckanext/fedorkg/controller.py:103
 msgid "You need to provide a valid LLM model name. Check the available models here:"
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:107
+#: ckanext/fedorkg/controller.py:112
 msgid "New LLM configuration set successfully."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:126
+#: ckanext/fedorkg/controller.py:118
+msgid ""
+"Questions can have at most {max_length} characters. The following question is"
+" too long: {question}"
+msgstr ""
+
+#: ckanext/fedorkg/controller.py:124
+msgid "You can specify at most {max_questions} example questions."
+msgstr ""
+
+#: ckanext/fedorkg/controller.py:134
+msgid "The example questions have been updated successfully."
+msgstr ""
+
+#: ckanext/fedorkg/controller.py:156
 msgid "Starting to add the knowledge graph."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:128
+#: ckanext/fedorkg/controller.py:158
 msgid "Added the knowledge graph successfully."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:139
+#: ckanext/fedorkg/controller.py:169
 msgid "Exception while adding! {exc_type} {exc_args}"
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:145
+#: ckanext/fedorkg/controller.py:175
 msgid ""
 "The knowledge graph is not accessible and, hence, cannot be added to the "
 "federation."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:151
+#: ckanext/fedorkg/controller.py:181
 msgid "Starting to delete the knowledge graph."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:153
+#: ckanext/fedorkg/controller.py:183
 msgid "Removed the knowledge graph successfully."
 msgstr ""
 
-#: ckanext/fedorkg/controller.py:161
+#: ckanext/fedorkg/controller.py:191
 msgid "Exception while removing! {exc_type} {exc_args}"
 msgstr ""
 
-#: ckanext/fedorkg/helpers.py:35
+#: ckanext/fedorkg/helpers.py:39
 msgid "Need to be system administrator to administer."
+msgstr ""
+
+#: ckanext/fedorkg/helpers.py:68
+msgid ""
+"What are the datasets that contain the keyword \"cancer\" in the description "
+"of the dataset?"
+msgstr ""
+
+#: ckanext/fedorkg/helpers.py:69
+msgid "What is the frequency of the datasets per data format?"
+msgstr ""
+
+#: ckanext/fedorkg/helpers.py:70
+msgid "What is the frequency of the datasets per organization?"
+msgstr ""
+
+#: ckanext/fedorkg/helpers.py:71
+msgid ""
+"What are the resources that include the word \"metadata\" in the description "
+"of the resource?"
+msgstr ""
+
+#: ckanext/fedorkg/helpers.py:72
+msgid ""
+"What are title, year, and research field label of the papers that describe a "
+"dataset?"
+msgstr ""
+
+#: ckanext/fedorkg/helpers.py:73
+msgid ""
+"What is the title of the datasets that are described by papers, also provide "
+"title, year, and research field label of these papers?"
 msgstr ""
 
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:18
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:22
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:139
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:153
 msgid "Default Query"
 msgstr ""
 
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:21
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:138
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:152
 msgid "Default Query Name"
 msgstr ""
 
@@ -118,6 +164,7 @@ msgstr ""
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:25
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:37
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:50
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:64
 msgid "Update"
 msgstr ""
 
@@ -158,87 +205,114 @@ msgid "Set LLM options"
 msgstr ""
 
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:56
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:141
-msgid "Knowledge Graphs in the Federation"
+msgid "LDMAsk Example Questions"
+msgstr ""
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:59
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:155
+msgid "Example Questions"
+msgstr ""
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:59
+msgid "one question per line"
 msgstr ""
 
 #: ckanext/fedorkg/templates/admin_fedorkg.jinja2:60
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:98
+msgid ""
+"One question per line. At most {max_questions} questions with up to "
+"{max_length} characters each. Leave empty to show no examples."
+msgstr ""
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:64
+msgid "Set example questions"
+msgstr ""
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:70
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:156
+msgid "Knowledge Graphs in the Federation"
+msgstr ""
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:74
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:112
 msgid "Knowledge Graph"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:69
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:83
 msgid "Remove knowledge graph from the federation"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:69
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:83
 msgid "Are you sure you want to delete this knowledge graph?"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:79
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:93
 msgid "URL of the SPARQL endpoint of the knowledge graph"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:82
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:96
 msgid "Add knowledge graph to the federation"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:92
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:142
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:106
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:157
 msgid "FedORKG News"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:99
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:113
 msgid "Message"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:100
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:114
 msgid "Date"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:114
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:128
 msgid "Remove this news entry"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:124
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:138
 msgid "There are currently no news about added or deleted knowledge graphs."
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:125
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:139
 msgid ""
 "If you add or delete knowledge graphs to FedORKG, the result of the "
 "background tasks will show up here."
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:137
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:151
 msgid "Configuration options to manage the FedORKG instance."
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:138
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:152
 msgid "The title of the tab in the SPARQL query editor holding the default query."
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:139
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:153
 msgid "The default query shown in the SPARQL query editor."
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:140
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:154
 msgid "Query Timeout"
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:140
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:154
 msgid ""
 "The maximum time in seconds a query is executed. Unfinished queries are "
 "canceled and return no result."
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:141
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:155
+msgid "The questions shown in the LDMAsk box. Visitors can click them to run them."
+msgstr ""
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:156
 msgid ""
 "Mange the knowledge graphs that are included in the federation of FedORKG. "
 "Keep in mind that only included knowledge graphs can be queried."
 msgstr ""
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:142
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:157
 msgid "A log of the background tasks for adding and deleting knowledge graphs."
 msgstr ""
 
@@ -246,71 +320,44 @@ msgstr ""
 msgid "LLM-based Question Answering"
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:21
+#: ckanext/fedorkg/templates/sparql.jinja2:22
 #, python-format
 msgid ""
 "LDMAsk utilizes the LLM <i>%(llm_model)s</i>. If you do not know what you "
 "could ask, here are some examples:"
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:23
-msgid ""
-"What are the datasets that contain the keyword \"cancer\" in the description "
-"of the dataset?"
+#: ckanext/fedorkg/templates/sparql.jinja2:29
+#, python-format
+msgid "LDMAsk utilizes the LLM <i>%(llm_model)s</i>."
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:24
-msgid "What is the frequency of the datasets per data formats?"
-msgstr ""
-
-#: ckanext/fedorkg/templates/sparql.jinja2:25
-msgid "What is the frequency of the datasets per organizations?"
-msgstr ""
-
-#: ckanext/fedorkg/templates/sparql.jinja2:26
-msgid ""
-"What are the resources that include word \"metadata\" in the description of "
-"the resource?"
-msgstr ""
-
-#: ckanext/fedorkg/templates/sparql.jinja2:27
-msgid ""
-"What are title, year, and research field label of the papers that describe a "
-"dataset?"
-msgstr ""
-
-#: ckanext/fedorkg/templates/sparql.jinja2:28
-msgid ""
-"What is the title of the datasets that are described by papers, also provide "
-"title, year, and research field label of these papers?"
-msgstr ""
-
-#: ckanext/fedorkg/templates/sparql.jinja2:32
+#: ckanext/fedorkg/templates/sparql.jinja2:33
 msgid "Question"
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:36
+#: ckanext/fedorkg/templates/sparql.jinja2:37
 msgid "Ask"
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:52
+#: ckanext/fedorkg/templates/sparql.jinja2:53
 msgid ""
 "You can use the SPARQL query editor below to run SPARQL queries over a "
 "federation of open research knowledge graphs."
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:53
+#: ckanext/fedorkg/templates/sparql.jinja2:54
 msgid ""
 "Alternatively, you can try out the beta version of our LLM-based question "
 "answering above. This feature will translate your natural language question "
 "into a SPARQL query and execute it for you."
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:55
+#: ckanext/fedorkg/templates/sparql.jinja2:56
 msgid "Query execution timeout:"
 msgstr ""
 
-#: ckanext/fedorkg/templates/sparql.jinja2:56
+#: ckanext/fedorkg/templates/sparql.jinja2:57
 #, python-format
 msgid "%(timeout)s second"
 msgid_plural "%(timeout)s seconds"
