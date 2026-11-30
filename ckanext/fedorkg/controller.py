@@ -1,3 +1,4 @@
+import json
 import logging
 from urllib.parse import unquote
 from uuid import uuid4
@@ -8,7 +9,11 @@ from DeTrusty.Decomposer import Decomposer
 from DeTrusty.Molecule.MTCreation import Endpoint, _accessible_endpoints
 from ckan.common import request, config
 from ckan.plugins import toolkit
-from ckanext.fedorkg.helpers import require_access, validate_model_name, LLM_API_KEY_KEY, get_api_key
+from ckanext.fedorkg.helpers import (
+    require_access, validate_model_name, LLM_API_KEY_KEY, get_api_key,
+    LLM_QUESTIONS_KEY, LLM_MAX_QUESTION_LENGTH, LLM_MAX_QUESTIONS,
+    get_example_questions, parse_example_questions
+)
 from ckanext.fedorkg.metadata import SEMSD_PATH, MetadataConfig
 from ckanext.fedorkg.model.crud import NewsQuery
 
@@ -105,6 +110,28 @@ class FedORKGController:
                         LLM_API_KEY_KEY: llm_api_key
                     })
                     toolkit.h.flash_success(toolkit._('New LLM configuration set successfully.'))
+            elif action == 'llm_questions':
+                questions = parse_example_questions(request.form.get(LLM_QUESTIONS_KEY, '').replace('\r\n', '\n'))
+                too_long = [q for q in questions if len(q) > LLM_MAX_QUESTION_LENGTH]
+                if too_long:
+                    error = True
+                    toolkit.h.flash_error(toolkit._('Questions can have at most {max_length} characters. The following question is too long: {question}').format(
+                        max_length=LLM_MAX_QUESTION_LENGTH,
+                        question=too_long[0]
+                    ))
+                elif len(questions) > LLM_MAX_QUESTIONS:
+                    error = True
+                    toolkit.h.flash_error(toolkit._('You can specify at most {max_questions} example questions.').format(
+                        max_questions=LLM_MAX_QUESTIONS
+                    ))
+
+                if not error:
+                    logic.get_action(u'config_option_update')({
+                        u'user': toolkit.c.user
+                    }, {
+                        LLM_QUESTIONS_KEY: json.dumps(questions, ensure_ascii=False)
+                    })
+                    toolkit.h.flash_success(toolkit._('The example questions have been updated successfully.'))
             elif action == 'delete_news':
                 news_id = request.form.get('news_id', None)
                 if news_id is not None:
@@ -117,6 +144,9 @@ class FedORKGController:
                                   'timeout': config.get(QUERY_TIMEOUT_KEY),
                                   'llm_model': config.get(LLM_MODEL_KEY),
                                   'llm_api_key': get_api_key(),
+                                  'llm_questions': '\n'.join(get_example_questions()),
+                                  'llm_max_questions': LLM_MAX_QUESTIONS,
+                                  'llm_max_question_length': LLM_MAX_QUESTION_LENGTH,
                                   'kgs': sorted(list(MetadataConfig().getEndpoints().keys())),
                                   'fedorkg_news': NewsQuery.read_all_news()
                               })

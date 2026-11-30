@@ -1,5 +1,6 @@
 
 import functools
+import json
 import os
 
 import ckan.lib.base as base
@@ -10,6 +11,9 @@ import requests
 from ckan.common import config
 
 LLM_API_KEY_KEY = 'ckanext.fedorkg.llm.api_key'
+LLM_QUESTIONS_KEY = 'ckanext.fedorkg.llm.questions'
+LLM_MAX_QUESTION_LENGTH = 136  # single source of truth: input maxlength, admin validation, and views.llm()
+LLM_MAX_QUESTIONS = 20
 
 
 def icon():
@@ -54,3 +58,56 @@ def validate_model_name(model_name, api_key=get_api_key()):
         return False
     except:
         return False
+
+
+def default_example_questions():
+    """Example questions shown if the administrator has not configured any.
+    They are translated at call time."""
+    _ = toolkit._
+    return [
+        _('What are the datasets that contain the keyword "cancer" in the description of the dataset?'),
+        _('What is the frequency of the datasets per data format?'),
+        _('What is the frequency of the datasets per organization?'),
+        _('What are the resources that include the word "metadata" in the description of the resource?'),
+        _('What are title, year, and research field label of the papers that describe a dataset?'),
+        _('What is the title of the datasets that are described by papers, also provide title, year, and research field label of these papers?'),
+    ]
+
+
+def parse_example_questions(raw):
+    """Parse the stored value of the example questions.
+
+    Accepts a JSON list of strings (as written by the admin interface) or a
+    plain newline-separated string (convenient in ckan.ini).
+    Returns a cleaned list: stripped, no blanks, no duplicates, order kept.
+    """
+    if raw is None:
+        return []
+    if isinstance(raw, (list, tuple)):
+        items = raw
+    else:
+        raw = str(raw).strip()
+        try:
+            items = json.loads(raw)
+            if not isinstance(items, list):
+                raise ValueError
+        except ValueError:
+            items = raw.replace('\\n', '\n').splitlines()
+
+    questions = []
+    for item in items:
+        item = str(item).strip()
+        if item and item not in questions:
+            questions.append(item)
+    return questions
+
+
+def get_example_questions():
+    """Example questions for the LDMAsk box.
+
+    Not configured -> built-in defaults. Configured as an empty list -> no examples.
+    """
+    raw = config.get(LLM_QUESTIONS_KEY, None)
+    if raw is None or (isinstance(raw, str) and raw.strip() == ''):
+        return default_example_questions()
+    return parse_example_questions(raw)

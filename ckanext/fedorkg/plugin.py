@@ -58,7 +58,8 @@ class FedORKG(p.SingletonPlugin, DefaultTranslation):
             DEFAULT_QUERY_NAME_KEY: [ignore_missing],
             QUERY_TIMEOUT_KEY: [ignore_missing],
             LLM_MODEL_KEY: [ignore_missing],
-            helpers.LLM_API_KEY_KEY: [ignore_missing]
+            helpers.LLM_API_KEY_KEY: [ignore_missing],
+            helpers.LLM_QUESTIONS_KEY: [ignore_missing]
         })
 
         return schema
@@ -70,3 +71,7 @@ class FedORKG(p.SingletonPlugin, DefaultTranslation):
         declaration.declare(QUERY_TIMEOUT_KEY, 60).set_description('Query timeout in seconds')
         declaration.declare(helpers.LLM_API_KEY_KEY).set_description('OpenAI API key')
         declaration.declare(LLM_MODEL_KEY).set_description('OpenAI LLM model to use for translating NLP to SPARQL')
+        declaration.declare(helpers.LLM_QUESTIONS_KEY).set_description(
+            'Example questions shown for the natural language question answering. '
+            'JSON list of strings or one question per line. Not set: built-in examples; empty list: no examples.'
+        )
