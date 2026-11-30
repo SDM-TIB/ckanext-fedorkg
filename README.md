@@ -78,9 +78,13 @@ pip install -r ./ckanext-fedorkg/requirements.txt
   - May be passed alternatively as environment variable `OPENAI_API_KEY` (backwards compatibility)
 - `ckanext.fedorkg.llm.model` OpenAI LLM model to use for translating NLP to SPARQL
   - Optional, if not provided, the NLP question answering feature cannot be used
+- `ckanext.fedorkg.llm.max_question_length` maximum number of characters of a question for the natural language question answering
+  - Default: 136
+  - Allowed values: 1 to 1000; invalid values fall back to the default
+  - Also applies to the example questions; example questions exceeding the limit cannot be asked
 - `ckanext.fedorkg.llm.questions` example questions shown in the natural language question answering box
   - Optional, either a JSON list of strings or one question per line
-  - Each question may have at most 136 characters; at most 20 questions are allowed in the admin interface
+  - Each question may have at most `ckanext.fedorkg.llm.max_question_length` characters; at most 20 questions are allowed in the admin interface
   - If not set, a set of built-in (translatable) example questions is shown; if set to an empty list (`[]`), no examples are shown
   - Questions set via this option are shown as written, i.e., they are not translated
   - Example: `ckanext.fedorkg.llm.questions = ["How many datasets are there?", "Which organizations publish datasets?"]`
