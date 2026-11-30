@@ -16,7 +16,7 @@ The visual query editor connecting the frontend and DeTrusty is implemented usin
 
 Powered by a user-specified LLM, FedORKG is able to answer natural language questions over the federation by relying on the LLM to translate the question into a SPARQL query.
 Check step 3 in the post-install setup as well as the configuration options `ckanext.fedorkg.llm.api_key` and `ckanext.fedorkg.llm.model` for how to configure this feature.
-The example questions shown above the question input can be customized, either in the FedORKG admin interface (`/ckan-admin/fedorkg`) or via `ckanext.fedorkg.llm.questions`.
+The example questions shown above the question input can be customized per language, either in the FedORKG admin interface (`/ckan-admin/fedorkg`) or via `ckanext.fedorkg.llm.questions`.
 
 ## Installation
 
@@ -83,12 +83,17 @@ pip install -r ./ckanext-fedorkg/requirements.txt
   - Allowed values: 1 to 1000; invalid values fall back to the default
   - Also applies to the example questions; example questions exceeding the limit cannot be asked
 - `ckanext.fedorkg.llm.questions` example questions shown in the natural language question answering box
-  - Optional, either a JSON list of strings or one question per line
-  - Each question may have at most `ckanext.fedorkg.llm.max_question_length` characters; at most 20 questions are allowed in the admin interface
-  - If not set, a set of built-in (translatable) example questions is shown; if set to an empty list (`[]`), no examples are shown
-  - Questions set via this option are shown as written, i.e., they are not translated
-  - The "Reset to defaults" button in the admin interface removes the customization; the built-in questions are shown again, even if a value is set in the CKAN configuration file
-  - Example: `ckanext.fedorkg.llm.questions = ["How many datasets are there?", "Which organizations publish datasets?"]`
+  - Optional, one of
+    - a JSON object that maps language codes to lists of questions, e.g., `{"en": ["How many datasets are there?"], "de": ["Wie viele Datensätze gibt es?"]}`
+    - a JSON list of strings or one question per line; the same questions are shown in all languages
+  - The language codes are the ones of CKAN. Visitors see the questions of their language; if there are none, the ones of the default language (`ckan.locale_default`) and then the English ones are used. An empty list for a language means that no examples are shown for that language.
+  - Each question may have at most `ckanext.fedorkg.llm.max_question_length` characters; at most 20 questions per language are allowed in the admin interface
+  - If not set, a set of built-in (translated) example questions is shown; if set to an empty list (`[]`), no examples are shown
+  - The admin interface offers one text field per language of `ckan.locales_offered`
+    - The button "Suggest translation" translates the questions of the default language into another language using the configured LLM. Questions are sent to OpenAI for that. The suggestion is only filled into the text field and not saved until you click "Update", so you can review it. Text in double quotes is treated as a keyword and kept; the interface warns if a keyword changed or if a question became too long.
+    - Questions of languages that are currently not offered are kept when saving but cannot be edited
+    - The "Reset to defaults" button removes the customization of all languages; the built-in questions are shown again, even if a value is set in the CKAN configuration file
+  - Example: `ckanext.fedorkg.llm.questions = {"en": ["How many datasets are there?"], "de": ["Wie viele Datensätze gibt es?"]}`
 
 ## Commands
 
