@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ckanext-fedorkg 0.11.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 11:52+0100\n"
-"PO-Revision-Date: 2026-11-30 11:52+0100\n"
+"POT-Creation-Date: 2026-11-30 14:42+0100\n"
+"PO-Revision-Date: 2026-11-30 14:42+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.10.3\n"
 
-#: ckanext/fedorkg/controller.py:38 ckanext/fedorkg/controller.py:46
+#: ckanext/fedorkg/controller.py:40 ckanext/fedorkg/controller.py:48
 msgid ""
 "Your request has been added to the job queue. Check the FedORKG news feed"
 " for updates on the task."
@@ -28,26 +28,57 @@ msgstr ""
 " Neuigkeiten angezeigt."
 
 #: ckanext/fedorkg/controller.py:60
+msgid "Invalid source or target language."
+msgstr "Ungültige Quell- oder Zielsprache."
+
+#: ckanext/fedorkg/controller.py:64
+msgid "There are no questions to translate."
+msgstr "Es gibt keine Fragen zum Übersetzen."
+
+#: ckanext/fedorkg/controller.py:66 ckanext/fedorkg/controller.py:189
+msgid "You can specify at most {max_questions} example questions."
+msgstr "Sie können höchstens {max_questions} Beispielfragen angeben."
+
+#: ckanext/fedorkg/controller.py:73
+msgid ""
+"Missing OpenAI API key or LLM model. Please, set them in the LDMAsk "
+"section."
+msgstr ""
+"Der OpenAI-API-Schlüssel oder das LLM-Modell fehlt. Bitte legen Sie diese"
+" im Bereich LDMAsk fest."
+
+#: ckanext/fedorkg/controller.py:78
+msgid "The LLM returned an unexpected response. Please, try again."
+msgstr ""
+"Das LLM hat eine unerwartete Antwort geliefert. Bitte versuchen Sie es "
+"erneut."
+
+#: ckanext/fedorkg/controller.py:81
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:84
+msgid "The translation failed. Please, try again."
+msgstr "Die Übersetzung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+
+#: ckanext/fedorkg/controller.py:99
 msgid "The example questions have been reset to the defaults."
 msgstr "Die Beispielfragen wurden auf die Standardwerte zurückgesetzt."
 
-#: ckanext/fedorkg/controller.py:78
+#: ckanext/fedorkg/controller.py:117
 msgid "The query is malformed. Please, check your syntax."
 msgstr "Die Anfrage ist fehlerhaft. Bitte überprüfen Sie Ihre Syntax."
 
-#: ckanext/fedorkg/controller.py:82
+#: ckanext/fedorkg/controller.py:121
 msgid "The query cannot be answer by the federation of FedORKG."
 msgstr "Die Anfrage kann nicht von der FedORKG-Föderation beantwortet werden."
 
-#: ckanext/fedorkg/controller.py:90
+#: ckanext/fedorkg/controller.py:129
 msgid "The default query has been updated successfully."
 msgstr "Die Standardanfrage wurde erfolgreich aktualisiert."
 
-#: ckanext/fedorkg/controller.py:92
+#: ckanext/fedorkg/controller.py:131
 msgid "The default query and its name are required."
 msgstr "Die Standardanfrage und ihr Name sind erforderlich."
 
-#: ckanext/fedorkg/controller.py:99
+#: ckanext/fedorkg/controller.py:138
 msgid ""
 "The query timeout is specified in full seconds. Please, provide input "
 "that can be parsed as an integer."
@@ -55,15 +86,15 @@ msgstr ""
 "Die Zeitüberschreitung der Anfrage wird in vollen Sekunden angegeben. "
 "Bitte entsprechende Eingabe tätigen."
 
-#: ckanext/fedorkg/controller.py:107
+#: ckanext/fedorkg/controller.py:146
 msgid "New query timeout set successfully."
 msgstr "Die Zeitüberschreitung für die Anfrage wurde erfolgreich aktualisiert."
 
-#: ckanext/fedorkg/controller.py:112
+#: ckanext/fedorkg/controller.py:151
 msgid "You need to provide an OpenAI API key."
 msgstr "Es muss ein OpenAI API Key bereitgestellt werden."
 
-#: ckanext/fedorkg/controller.py:118
+#: ckanext/fedorkg/controller.py:157
 msgid ""
 "You need to provide a valid LLM model name. Check the available models "
 "here:"
@@ -71,11 +102,11 @@ msgstr ""
 "Es muss ein gültiger LLM-Modell-Name angegeben werden. Verfügbare Modelle"
 " können hier eingesehen werden:"
 
-#: ckanext/fedorkg/controller.py:127
+#: ckanext/fedorkg/controller.py:166
 msgid "New LLM configuration set successfully."
 msgstr "Die LLM-Konfiguration wurde erfolgreich aktualisiert."
 
-#: ckanext/fedorkg/controller.py:134
+#: ckanext/fedorkg/controller.py:183
 msgid ""
 "Questions can have at most {max_length} characters. The following "
 "question is too long: {question}"
@@ -83,15 +114,11 @@ msgstr ""
 "Fragen dürfen höchstens {max_length} Zeichen lang sein. Die folgende "
 "Frage ist zu lang: {question}"
 
-#: ckanext/fedorkg/controller.py:140
-msgid "You can specify at most {max_questions} example questions."
-msgstr "Sie können höchstens {max_questions} Beispielfragen angeben."
-
-#: ckanext/fedorkg/controller.py:150
+#: ckanext/fedorkg/controller.py:201
 msgid "The example questions have been updated successfully."
 msgstr "Die Beispielfragen wurden erfolgreich aktualisiert."
 
-#: ckanext/fedorkg/controller.py:158
+#: ckanext/fedorkg/controller.py:209
 msgid ""
 "The maximum question length must be a whole number between {min_value} "
 "and {max_value}."
@@ -99,11 +126,11 @@ msgstr ""
 "Die maximale Fragenlänge muss eine ganze Zahl zwischen {min_value} und "
 "{max_value} sein."
 
-#: ckanext/fedorkg/controller.py:169
+#: ckanext/fedorkg/controller.py:220
 msgid "The maximum question length has been set successfully."
-msgstr "Die maximale Fragenlänge wurde erfolgreich festgelegt.."
+msgstr "Die maximale Fragenlänge wurde erfolgreich festgelegt."
 
-#: ckanext/fedorkg/controller.py:173
+#: ckanext/fedorkg/controller.py:224
 msgid ""
 "{count} example question(s) exceed the new limit and cannot be asked. "
 "Please, shorten or remove them."
@@ -111,19 +138,19 @@ msgstr ""
 "{count} Beispielfrage(n) überschreiten das neue Limit und können nicht "
 "gestellt werden. Bitte kürzen oder entfernen Sie diese."
 
-#: ckanext/fedorkg/controller.py:199
+#: ckanext/fedorkg/controller.py:254
 msgid "Starting to add the knowledge graph."
 msgstr "Es wird damit begonnen den Wissensgraphen hinzuzufügen."
 
-#: ckanext/fedorkg/controller.py:201
+#: ckanext/fedorkg/controller.py:256
 msgid "Added the knowledge graph successfully."
 msgstr "Der Wissensgraph wurde erfolgreich hinzugefügt."
 
-#: ckanext/fedorkg/controller.py:212
+#: ckanext/fedorkg/controller.py:267
 msgid "Exception while adding! {exc_type} {exc_args}"
 msgstr "Fehler während des Hinzufügens!  {exc_type} {exc_args}"
 
-#: ckanext/fedorkg/controller.py:218
+#: ckanext/fedorkg/controller.py:273
 msgid ""
 "The knowledge graph is not accessible and, hence, cannot be added to the "
 "federation."
@@ -131,23 +158,23 @@ msgstr ""
 "Der Wissensgraph ist nicht erreichbar und wurde daher nicht zur "
 "Föderation hinzugefügt."
 
-#: ckanext/fedorkg/controller.py:224
+#: ckanext/fedorkg/controller.py:279
 msgid "Starting to delete the knowledge graph."
 msgstr "Es wird damit begonnen den Wissensgraphen zu entfernen."
 
-#: ckanext/fedorkg/controller.py:226
+#: ckanext/fedorkg/controller.py:281
 msgid "Removed the knowledge graph successfully."
 msgstr "Der Wissensgraph wurde erfolgreich entferent."
 
-#: ckanext/fedorkg/controller.py:234
+#: ckanext/fedorkg/controller.py:289
 msgid "Exception while removing! {exc_type} {exc_args}"
 msgstr "Fehler während des Entfernens!  {exc_type} {exc_args}"
 
-#: ckanext/fedorkg/helpers.py:42
+#: ckanext/fedorkg/helpers.py:45
 msgid "Need to be system administrator to administer."
 msgstr "Nur Systemadministratoren haben hier Zugriff."
 
-#: ckanext/fedorkg/helpers.py:86
+#: ckanext/fedorkg/helpers.py:94
 msgid ""
 "What are the datasets that contain the keyword \"cancer\" in the "
 "description of the dataset?"
@@ -155,15 +182,15 @@ msgstr ""
 "Welche Datensätze enthalten das Schlagwort \"cancer\" in der "
 "Datensatzbeschreibung?"
 
-#: ckanext/fedorkg/helpers.py:87
+#: ckanext/fedorkg/helpers.py:95
 msgid "What is the frequency of the datasets per data format?"
 msgstr "Wie viele Datensätze gibt es pro Datenformat?"
 
-#: ckanext/fedorkg/helpers.py:88
+#: ckanext/fedorkg/helpers.py:96
 msgid "What is the frequency of the datasets per organization?"
 msgstr "Wie viele Datensätze hat jede Organisation?"
 
-#: ckanext/fedorkg/helpers.py:89
+#: ckanext/fedorkg/helpers.py:97
 msgid ""
 "What are the resources that include the word \"metadata\" in the "
 "description of the resource?"
@@ -171,7 +198,7 @@ msgstr ""
 "Welche Ressourcen enthalten das Wort \"metadata\" in der Beschreibung der"
 " Ressource?"
 
-#: ckanext/fedorkg/helpers.py:90
+#: ckanext/fedorkg/helpers.py:98
 msgid ""
 "What are title, year, and research field label of the papers that "
 "describe a dataset?"
@@ -179,7 +206,7 @@ msgstr ""
 "Wie lauten Titel, Jahr und Forschungsfeld-Label der Arbeiten, die einen "
 "Datensatz beschreiben?"
 
-#: ckanext/fedorkg/helpers.py:91
+#: ckanext/fedorkg/helpers.py:99
 msgid ""
 "What is the title of the datasets that are described by papers, also "
 "provide title, year, and research field label of these papers?"
@@ -188,115 +215,184 @@ msgstr ""
 "beschrieben werden, einschließlich Titel, Jahr und Forschungsfeld-Label "
 "dieser Arbeiten?"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:18
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:22
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:166
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:19
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:23
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:194
 msgid "Default Query"
 msgstr "Standardanfrage"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:21
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:165
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:22
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:193
 msgid "Default Query Name"
 msgstr "Name der Standardanfrage"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:21
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:22
 msgid "default query name"
 msgstr "Name der Standardanfrage"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:25
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:26
 msgid "Set default query"
 msgstr "Standardanfrage festlegen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:25
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:37
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:50
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:62
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:76
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:26
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:38
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:51
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:63
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:104
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:31
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:32
 msgid "Query Execution Timeout"
 msgstr "Zeitüberschreitung der Anfrageausführung"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:34
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:35
 msgid "Query Timeout (in seconds)"
 msgstr "Anfragezeitüberschreitung (in Sekunden)"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:34
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:35
 msgid "query execution timeout"
 msgstr "Zeitüberschreitung der Anfrageausführung"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:37
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:38
 msgid "Set query timeout"
 msgstr "Anfragezeitüberschreitung festlegen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:43
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:44
 msgid "LDMAsk"
 msgstr "LDMAsk"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:46
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:47
 msgid "OpenAI API Key"
 msgstr "OpenAI API-Key"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:46
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:47
 msgid "your OpenAI API key"
 msgstr "OpenAI API-Key"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:47
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:48
 msgid "LLM Model"
 msgstr "LLM-Modell"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:50
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:51
 msgid "Set LLM options"
 msgstr "LLM-Konfiguration setzen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:56
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:57
 msgid "LDMAsk Maximum Question Length"
 msgstr "LDMAsk: Maximale Fragenlänge"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:59
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:60
 msgid "Maximum Question Length (in characters)"
 msgstr "Maximale Fragenlänge (in Zeichen)"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:59
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:60
 msgid "maximum question length"
 msgstr "maximale Fragenlänge"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:62
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:63
 msgid "Set maximum question length"
 msgstr "Maximale Fragenlänge festlegen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:68
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:69
 msgid "LDMAsk Example Questions"
 msgstr "LDMAsk-Beispielfragen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:71
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:169
-msgid "Example Questions"
-msgstr "Beispielfragen"
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:73
+#, python-format
+msgid ""
+"Example questions are shown in the language of the visitor. If no "
+"questions are specified for a language, the questions of the default "
+"language (%(default_language)s) are used. Keywords in double quotes are "
+"literal search terms and should not be translated."
+msgstr ""
+"Beispielfragen werden in der Sprache der Besucher angezeigt. Wenn für "
+"eine Sprache keine Fragen angegeben sind, werden die Fragen der "
+"Standardsprache (%(default_language)s) verwendet. Schlüsselwörter in "
+"doppelten Anführungszeichen sind wörtliche Suchbegriffe und sollten nicht"
+" übersetzt werden."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:71
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:74
+#, python-format
+msgid ""
+"One question per line. At most %(max_questions)s questions per language "
+"with up to %(max_length)s characters each. Leave all languages empty to "
+"show no examples."
+msgstr ""
+"Eine Frage pro Zeile. Höchstens %(max_questions)s Fragen pro Sprache mit "
+"jeweils bis zu %(max_length)s Zeichen. Lassen Sie alle Sprachen leer, um "
+"keine Beispiele anzuzeigen."
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:78
+msgid "Translating ..."
+msgstr "Übersetzung läuft ..."
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:79
+msgid "Enter questions for the default language first."
+msgstr "Geben Sie zuerst Fragen für die Standardsprache ein."
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:80
+msgid ""
+"This language already has questions. Replace them with a suggested "
+"translation?"
+msgstr ""
+"Für diese Sprache gibt es bereits Fragen. Durch eine vorgeschlagene "
+"Übersetzung ersetzen?"
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:81
+#, fuzzy
+msgid ""
+"A translation has been suggested. Please, review it carefully and click "
+"\"Update\" to save it."
+msgstr ""
+"Es wurde eine Übersetzung vorgeschlagen. Bitte prüfen Sie sie sorgfältig "
+"und klicken Sie auf „Aktualisieren“, um sie zu speichern."
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:82
+msgid "Keywords in double quotes may have been changed in line(s): {lines}."
+msgstr ""
+"Schlüsselwörter in doppelten Anführungszeichen wurden möglicherweise "
+"verändert in Zeile(n): {lines}."
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:83
+msgid "Too long for the current limit in line(s): {lines}."
+msgstr "Zu lang für das aktuelle Limit in Zeile(n): {lines}."
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:86
 msgid "one question per line"
 msgstr "eine Frage pro Zeile"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:72
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:92
+#, fuzzy
 msgid ""
-"One question per line. At most {max_questions} questions with up to "
-"{max_length} characters each. Leave empty to show no examples."
+"Translate the questions of the default language into this language using "
+"the LLM. The result is not saved until you click \"Update\"."
 msgstr ""
-"Eine Frage pro Zeile. Höchstens {max_questions} Fragen mit jeweils bis zu"
-" {max_length} Zeichen. Leer lassen, um keine Beispiele anzuzeigen."
+"Die Fragen der Standardsprache mithilfe des LLM in diese Sprache "
+"übersetzen. Das Ergebnis wird erst gespeichert, wenn Sie auf "
+"„Aktualisieren“ klicken."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:76
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:94
+msgid ""
+"Set an OpenAI API key and an LLM model in the LDMAsk section above to "
+"enable translation suggestions."
+msgstr ""
+"Legen Sie oben im Bereich LDMAsk einen OpenAI-API-Schlüssel und ein LLM-"
+"Modell fest, um Übersetzungsvorschläge zu aktivieren."
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:95
+msgid "Suggest translation"
+msgstr "Übersetzung vorschlagen"
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:104
 msgid "Set example questions"
 msgstr "Beispielfragen festlegen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:77
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:105
 msgid "Replace the example questions with the built-in defaults"
 msgstr "Beispielfragen durch die integrierten Standardfragen ersetzen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:77
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:105
 msgid ""
 "Are you sure you want to reset the example questions to the defaults? "
 "Your custom questions will be lost."
@@ -304,61 +400,61 @@ msgstr ""
 "Sind Sie sicher, dass Sie die Beispielfragen auf die Standardwerte "
 "zurücksetzen möchten? Ihre eigenen Fragen gehen dabei verloren."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:77
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:105
 msgid "Reset to defaults"
 msgstr "Auf Standardwerte zurücksetzen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:83
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:170
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:111
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:198
 msgid "Knowledge Graphs in the Federation"
 msgstr "Wissensgraphen in der Föderation"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:87
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:125
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:115
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:153
 msgid "Knowledge Graph"
 msgstr "Wissensgraph"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:96
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:124
 msgid "Remove knowledge graph from the federation"
 msgstr "Entferne Wissensgraph aus der Föderation"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:96
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:124
 msgid "Are you sure you want to delete this knowledge graph?"
 msgstr "Sind Sie sicher, dass der Wissensgraph gelöscht werden soll?"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:106
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:134
 #, fuzzy
 msgid "URL of the SPARQL endpoint of the knowledge graph"
 msgstr "URL des SPARQL-Endpunkts des Wissensgraphen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:109
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:137
 msgid "Add knowledge graph to the federation"
 msgstr "Füge Wissensgraph zur Föderation hinzu"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:119
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:171
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:147
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:199
 msgid "FedORKG News"
 msgstr "FedORKG Neuigkeiten"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:126
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:154
 msgid "Message"
 msgstr "Nachricht"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:127
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:155
 msgid "Date"
 msgstr "Datum"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:141
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:169
 msgid "Remove this news entry"
 msgstr "Diese Nachricht löschen"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:151
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:179
 msgid "There are currently no news about added or deleted knowledge graphs."
 msgstr ""
 "Es gibt derzeit keine Einträge über hinzugefügte oder entfernte "
 "Wissensgraphen."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:152
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:180
 msgid ""
 "If you add or delete knowledge graphs to FedORKG, the result of the "
 "background tasks will show up here."
@@ -366,25 +462,25 @@ msgstr ""
 "Wenn Sie Wissensgraphen zu FedORKG hinzufügen oder entfernen, dann werden"
 " hier die Nachrichten der Hintergrundaufgaben angezeigt."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:164
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:192
 msgid "Configuration options to manage the FedORKG instance."
 msgstr "Konfigurationsoptionen zur Verwaltung der FedORKG-Instanz."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:165
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:193
 msgid "The title of the tab in the SPARQL query editor holding the default query."
 msgstr ""
 "Der Name der Registerkarte im SPARQL Anfrage-Editor, die die "
 "Standardabfrage enthält."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:166
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:194
 msgid "The default query shown in the SPARQL query editor."
 msgstr "Die Standardanfrage, die im SPARQL Anfrage-Editor angezeigt wird."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:167
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:195
 msgid "Query Timeout"
 msgstr "Anfragezeitüberschreitung"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:167
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:195
 msgid ""
 "The maximum time in seconds a query is executed. Unfinished queries are "
 "canceled and return no result."
@@ -393,11 +489,11 @@ msgstr ""
 "abgearbeitete Anfragen werden abgebrochen und geben keine Ergebnisse "
 "zurück."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:168
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:196
 msgid "Maximum Question Length"
 msgstr "Maximale Fragenlänge"
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:168
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:196
 msgid ""
 "The maximum number of characters of a question that can be asked in the "
 "LDMAsk box."
@@ -405,7 +501,11 @@ msgstr ""
 "Die maximale Anzahl an Zeichen einer Frage, die im LDMAsk-Bereich "
 "gestellt werden kann."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:169
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:197
+msgid "Example Questions"
+msgstr "Beispielfragen"
+
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:197
 msgid ""
 "The questions shown in the LDMAsk box. Visitors can click them to run "
 "them."
@@ -413,7 +513,7 @@ msgstr ""
 "Die im LDMAsk-Bereich angezeigten Fragen. Besucher können darauf klicken,"
 " um sie auszuführen."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:170
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:198
 msgid ""
 "Mange the knowledge graphs that are included in the federation of "
 "FedORKG. Keep in mind that only included knowledge graphs can be queried."
@@ -422,7 +522,7 @@ msgstr ""
 "integriert sind. Beachten Sie, dass nur enthaltene Wissensgraphen "
 "angefragt werden können."
 
-#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:171
+#: ckanext/fedorkg/templates/admin_fedorkg.jinja2:199
 msgid "A log of the background tasks for adding and deleting knowledge graphs."
 msgstr ""
 "Ein Protokoll mit Nachrichten der Hintergrundaufgaben zum Hinzufügen und "
