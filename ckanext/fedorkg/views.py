@@ -101,6 +101,7 @@ fedorkg.add_url_rule('/llm', view_func=llm, methods=['POST'])
 admin_bp.add_url_rule('/fedorkg', view_func=FedORKGController.admin, methods=['GET', 'POST'])
 admin_bp.add_url_rule('/fedorkg/delete_kg/<kg>', view_func=FedORKGController.delete_kg, methods=['POST'])
 admin_bp.add_url_rule('/fedorkg/add_kg', view_func=FedORKGController.add_kg, methods=['POST'])
+admin_bp.add_url_rule('/fedorkg/reset_llm_questions', view_func=FedORKGController.reset_llm_questions, methods=['POST'])
 
 
 def get_blueprints():

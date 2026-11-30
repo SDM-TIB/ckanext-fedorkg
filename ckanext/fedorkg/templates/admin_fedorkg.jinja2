@@ -74,6 +74,7 @@
             <input type="hidden" name="action" value="llm_questions">
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary" title="{% trans %}Set example questions{% endtrans %}">{% trans %}Update{% endtrans %}</button>
+                <a class="btn btn-danger" title="{% trans %}Replace the example questions with the built-in defaults{% endtrans %}" href="{{ h.url_for('fedorkg_admin.reset_llm_questions') }}" data-module="confirm-action" data-module-content="{{ _('Are you sure you want to reset the example questions to the defaults? Your custom questions will be lost.') }}">{% trans %}Reset to defaults{% endtrans %}</a>
             </div>
         </form>
     </div>

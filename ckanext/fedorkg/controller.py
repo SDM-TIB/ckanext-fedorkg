@@ -48,6 +48,20 @@ class FedORKGController:
 
     @staticmethod
     @require_access('fedorkg_admin')
+    def reset_llm_questions():
+        # An empty value means "not customized", i.e., the built-in default questions are used.
+        # Writing the empty value (instead of deleting the entry) makes sure that the change is
+        # picked up by all CKAN workers and takes precedence over a value set in the CKAN config file.
+        logic.get_action(u'config_option_update')({
+            u'user': toolkit.c.user
+        }, {
+            LLM_QUESTIONS_KEY: ''
+        })
+        toolkit.h.flash_success(toolkit._('The example questions have been reset to the defaults.'))
+        return h.helper_functions.redirect_to(h.url_for('fedorkg_admin.admin'))
+
+    @staticmethod
+    @require_access('fedorkg_admin')
     def admin():
         error = False
         if request.method == 'POST':
