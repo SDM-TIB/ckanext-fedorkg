@@ -87,6 +87,7 @@ pip install -r ./ckanext-fedorkg/requirements.txt
   - Each question may have at most `ckanext.fedorkg.llm.max_question_length` characters; at most 20 questions are allowed in the admin interface
   - If not set, a set of built-in (translatable) example questions is shown; if set to an empty list (`[]`), no examples are shown
   - Questions set via this option are shown as written, i.e., they are not translated
+  - The "Reset to defaults" button in the admin interface removes the customization; the built-in questions are shown again, even if a value is set in the CKAN configuration file
   - Example: `ckanext.fedorkg.llm.questions = ["How many datasets are there?", "Which organizations publish datasets?"]`
 
 ## Commands
