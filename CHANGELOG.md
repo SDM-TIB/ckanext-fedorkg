@@ -1,5 +1,14 @@
 # Changelog
 
+# v0.12.0 - 2026-11-30
+- Add configuration option `ckanext.fedorkg.llm.questions` to configure the example questions of the LLM-based question answering
+  - Questions can be specified per language (languages of `ckan.locales_offered`); falls back to the default language
+  - Button in the admin interface to suggest a translation of the questions using the configured LLM
+- Fix last built-in example question exceeding the question length limit of the server; the limit is now 136 characters everywhere
+- Add a button to the admin interface to reset the example questions to the defaults
+- Add configuration option `ckanext.fedorkg.llm.max_question_length` to configure the maximum question length (default: 136)
+- Update German translation
+
 # v0.11.0 - 2026-07-02
 - Add feature to set the LLM model via the admin interface
   - Validate model name against available models
