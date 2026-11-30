@@ -11,7 +11,8 @@ from ckan.common import request, config
 from ckan.plugins import toolkit
 from ckanext.fedorkg.helpers import (
     require_access, validate_model_name, LLM_API_KEY_KEY, get_api_key,
-    LLM_QUESTIONS_KEY, LLM_MAX_QUESTION_LENGTH, LLM_MAX_QUESTIONS,
+    LLM_QUESTIONS_KEY, LLM_MAX_QUESTION_LENGTH_KEY, LLM_MAX_QUESTIONS,
+    MIN_MAX_QUESTION_LENGTH, MAX_MAX_QUESTION_LENGTH, get_max_question_length,
     get_example_questions, parse_example_questions
 )
 from ckanext.fedorkg.metadata import SEMSD_PATH, MetadataConfig
@@ -112,11 +113,12 @@ class FedORKGController:
                     toolkit.h.flash_success(toolkit._('New LLM configuration set successfully.'))
             elif action == 'llm_questions':
                 questions = parse_example_questions(request.form.get(LLM_QUESTIONS_KEY, '').replace('\r\n', '\n'))
-                too_long = [q for q in questions if len(q) > LLM_MAX_QUESTION_LENGTH]
+                max_length = get_max_question_length()
+                too_long = [q for q in questions if len(q) > max_length]
                 if too_long:
                     error = True
                     toolkit.h.flash_error(toolkit._('Questions can have at most {max_length} characters. The following question is too long: {question}').format(
-                        max_length=LLM_MAX_QUESTION_LENGTH,
+                        max_length=max_length,
                         question=too_long[0]
                     ))
                 elif len(questions) > LLM_MAX_QUESTIONS:
@@ -132,6 +134,31 @@ class FedORKGController:
                         LLM_QUESTIONS_KEY: json.dumps(questions, ensure_ascii=False)
                     })
                     toolkit.h.flash_success(toolkit._('The example questions have been updated successfully.'))
+            elif action == 'llm_max_question_length':
+                try:
+                    max_length = int(request.form.get(LLM_MAX_QUESTION_LENGTH_KEY, ''))
+                    if not MIN_MAX_QUESTION_LENGTH <= max_length <= MAX_MAX_QUESTION_LENGTH:
+                        raise ValueError
+                except ValueError:
+                    error = True
+                    toolkit.h.flash_error(toolkit._('The maximum question length must be a whole number between {min_value} and {max_value}.').format(
+                        min_value = MIN_MAX_QUESTION_LENGTH,
+                        max_value = MAX_MAX_QUESTION_LENGTH
+                    ))
+
+                if not error:
+                    logic.get_action(u'config_option_update')({
+                        u'user': toolkit.c.user
+                    }, {
+                        LLM_MAX_QUESTION_LENGTH_KEY: max_length
+                    })
+                    toolkit.h.flash_success(toolkit._('The maximum question length has been set successfully.'))
+                    # the example questions are clickable, so too long ones would be rejected by the server
+                    too_long = [q for q in get_example_questions() if len(q) > max_length]
+                    if too_long:
+                        toolkit.h.flash_notice(toolkit._('{count} example question(s) exceed the new limit and cannot be asked. Please, shorten or remove them.').format(
+                            count = len(too_long)
+                        ))
             elif action == 'delete_news':
                 news_id = request.form.get('news_id', None)
                 if news_id is not None:
@@ -146,7 +173,9 @@ class FedORKGController:
                                   'llm_api_key': get_api_key(),
                                   'llm_questions': '\n'.join(get_example_questions()),
                                   'llm_max_questions': LLM_MAX_QUESTIONS,
-                                  'llm_max_question_length': LLM_MAX_QUESTION_LENGTH,
+                                  'llm_max_question_length': get_max_question_length(),
+                                  'llm_max_question_length_min': MIN_MAX_QUESTION_LENGTH,
+                                  'llm_max_question_length_max': MAX_MAX_QUESTION_LENGTH,
                                   'kgs': sorted(list(MetadataConfig().getEndpoints().keys())),
                                   'fedorkg_news': NewsQuery.read_all_news()
                               })

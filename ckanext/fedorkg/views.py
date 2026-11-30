@@ -8,7 +8,7 @@ from ckan.common import request, config
 from ckan.plugins import toolkit
 from ckanext.fedorkg import __version__ as fedorkg_version
 from ckanext.fedorkg.controller import FedORKGController, DEFAULT_QUERY_KEY, DEFAULT_QUERY_NAME_KEY, QUERY_TIMEOUT_KEY, LLM_MODEL_KEY
-from ckanext.fedorkg.helpers import get_api_key, get_example_questions, LLM_MAX_QUESTION_LENGTH
+from ckanext.fedorkg.helpers import get_api_key, get_example_questions, get_max_question_length
 from ckanext.fedorkg.metadata import FEDORKG_PATH, MetadataConfig
 from flask import Blueprint, jsonify, request
 
@@ -41,7 +41,7 @@ def query_editor():
                               'llm_model': config.get(LLM_MODEL_KEY, ''),
                               'llm_api_key_set': len(get_api_key()) > 0,
                               'llm_questions': get_example_questions(),
-                              'llm_max_question_length': LLM_MAX_QUESTION_LENGTH,
+                              'llm_max_question_length': get_max_question_length,
                               'sparql_url': toolkit.url_for('fedorkg.sparql'),
                           })
 
@@ -66,8 +66,8 @@ def llm():
     question = request.values.get('question', None)
     if question is None:
         return jsonify({'error': 'No question passed.'}), 400
-    elif len(question) > LLM_MAX_QUESTION_LENGTH:
-        return jsonify({'error': f'Your question exceeds {LLM_MAX_QUESTION_LENGTH} characters.'}), 400
+    elif len(question) > get_max_question_length():
+        return jsonify({'error': f'Your question exceeds {get_max_question_length()} characters.'}), 400
     else:
         api_key = get_api_key()
         if api_key == '':

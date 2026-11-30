@@ -12,7 +12,10 @@ from ckan.common import config
 
 LLM_API_KEY_KEY = 'ckanext.fedorkg.llm.api_key'
 LLM_QUESTIONS_KEY = 'ckanext.fedorkg.llm.questions'
-LLM_MAX_QUESTION_LENGTH = 136  # single source of truth: input maxlength, admin validation, and views.llm()
+LLM_MAX_QUESTION_LENGTH_KEY = 'ckanext.fedorkg.llm.max_question_length'
+DEFAULT_MAX_QUESTION_LENGTH = 136
+MIN_MAX_QUESTION_LENGTH = 1
+MAX_MAX_QUESTION_LENGTH = 1000  # sanity bound; every character is sent to the LLM
 LLM_MAX_QUESTIONS = 20
 
 
@@ -58,6 +61,21 @@ def validate_model_name(model_name, api_key=get_api_key()):
         return False
     except:
         return False
+
+
+def get_max_question_length():
+    """Maximum length of a question for the LDMAsk feature.
+
+    Single source of truth for the input's maxlength, the admin validation, and views.llm().
+    Falls back to the default if the option is unset or not a valid value.
+    """
+    try:
+        value = int(config.get(LLM_MAX_QUESTION_LENGTH_KEY, DEFAULT_MAX_QUESTION_LENGTH))
+    except (TypeError, ValueError):
+        return DEFAULT_MAX_QUESTION_LENGTH
+    if value < MIN_MAX_QUESTION_LENGTH or value > MAX_MAX_QUESTION_LENGTH:
+        return DEFAULT_MAX_QUESTION_LENGTH
+    return value
 
 
 def default_example_questions():

@@ -53,6 +53,18 @@
     </div>
 
     <hr>
+    <h2>{% trans %}LDMAsk Maximum Question Length{% endtrans %}</h2>
+    <div>
+        <form method="POST" action="{{ h.url_for('fedorkg_admin.admin') }}">
+            {{ form.input('ckanext.fedorkg.llm.max_question_length', label=_('Maximum Question Length (in characters)'), value=llm_max_question_length, placeholder=_('maximum question length'), is_required=true, type='number', attrs={'class': 'form-control', 'min': llm_max_question_length_min, 'max': llm_max_question_length_max}) }}
+            <input type="hidden" name="action" value="llm_max_question_length">
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" title="{% trans %}Set maximum question length{% endtrans %}">{% trans %}Update{% endtrans %}</button>
+            </div>
+        </form>
+    </div>
+
+    <hr>
     <h2>{% trans %}LDMAsk Example Questions{% endtrans %}</h2>
     <div>
         <form method="POST" action="{{ h.url_for('fedorkg_admin.admin') }}">
@@ -152,6 +164,7 @@
             <p><strong>{% trans %}Default Query Name{% endtrans %}:</strong> {% trans %}The title of the tab in the SPARQL query editor holding the default query.{% endtrans %}</p>
             <p><strong>{% trans %}Default Query{% endtrans %}:</strong> {% trans %}The default query shown in the SPARQL query editor.{% endtrans %}</p>
             <p><strong>{% trans %}Query Timeout{% endtrans %}:</strong> {% trans %}The maximum time in seconds a query is executed. Unfinished queries are canceled and return no result.{% endtrans %}</p>
+            <p><strong>{% trans %}Maximum Question Length{% endtrans %}:</strong> {% trans %}The maximum number of characters of a question that can be asked in the LDMAsk box.{% endtrans %}</p>
             <p><strong>{% trans %}Example Questions{% endtrans %}:</strong> {% trans %}The questions shown in the LDMAsk box. Visitors can click them to run them.{% endtrans %}</p>
             <p><strong>{% trans %}Knowledge Graphs in the Federation{% endtrans %}:</strong> {% trans %}Mange the knowledge graphs that are included in the federation of FedORKG. Keep in mind that only included knowledge graphs can be queried.{% endtrans %}</p>
             <p><strong>{% trans %}FedORKG News{% endtrans %}:</strong> {% trans %}A log of the background tasks for adding and deleting knowledge graphs.{% endtrans %}</p>
