@@ -16,6 +16,7 @@ The visual query editor connecting the frontend and DeTrusty is implemented usin
 
 Powered by a user-specified LLM, FedORKG is able to answer natural language questions over the federation by relying on the LLM to translate the question into a SPARQL query.
 Check step 3 in the post-install setup as well as the configuration options `ckanext.fedorkg.llm.api_key` and `ckanext.fedorkg.llm.model` for how to configure this feature.
+The example questions shown above the question input can be customized, either in the FedORKG admin interface (`/ckan-admin/fedorkg`) or via `ckanext.fedorkg.llm.questions`.
 
 ## Installation
 
@@ -77,6 +78,12 @@ pip install -r ./ckanext-fedorkg/requirements.txt
   - May be passed alternatively as environment variable `OPENAI_API_KEY` (backwards compatibility)
 - `ckanext.fedorkg.llm.model` OpenAI LLM model to use for translating NLP to SPARQL
   - Optional, if not provided, the NLP question answering feature cannot be used
+- `ckanext.fedorkg.llm.questions` example questions shown in the natural language question answering box
+  - Optional, either a JSON list of strings or one question per line
+  - Each question may have at most 136 characters; at most 20 questions are allowed in the admin interface
+  - If not set, a set of built-in (translatable) example questions is shown; if set to an empty list (`[]`), no examples are shown
+  - Questions set via this option are shown as written, i.e., they are not translated
+  - Example: `ckanext.fedorkg.llm.questions = ["How many datasets are there?", "Which organizations publish datasets?"]`
 
 ## Commands
 
