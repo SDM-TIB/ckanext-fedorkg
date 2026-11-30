@@ -14,6 +14,7 @@
 
 {% block primary_content_inner %}
     {% asset 'fedorkg/admin-css' %}
+    {% asset 'fedorkg/admin-js' %}
 
     <h2>{% trans %}Default Query{% endtrans %}</h2>
     <div>
@@ -66,11 +67,38 @@
 
     <hr>
     <h2>{% trans %}LDMAsk Example Questions{% endtrans %}</h2>
+    {% set default_locale = (llm_locales | selectattr('is_default') | list | first) or llm_locales[0] %}
     <div>
         <form method="POST" action="{{ h.url_for('fedorkg_admin.admin') }}">
-            {% call form.textarea('ckanext.fedorkg.llm.questions', 'field-ckanext.fedorkg.llm.questions', label=_('Example Questions'), value=llm_questions, placeholder=_('one question per line')) %}
-                <div class="info-block">{{ _('One question per line. At most {max_questions} questions with up to {max_length} characters each. Leave empty to show no examples.').format(max_questions=llm_max_questions, max_length=llm_max_question_length) }}</div>
-            {% endcall %}
+            <p>{% trans default_language=default_locale.label %}Example questions are shown in the language of the visitor. If no questions are specified for a language, the questions of the default language ({{ default_language }}) are used. Keywords in double quotes are literal search terms and should not be translated.{% endtrans %}</p>
+            <p>{% trans max_questions=llm_max_questions, max_length=llm_max_question_length %}One question per line. At most {{ max_questions }} questions per language with up to {{ max_length }} characters each. Leave all languages empty to show no examples.{% endtrans %}</p>
+            <div id="fedorkg-translations"
+                 data-url="{{ h.url_for('fedorkg_admin.translate_example_questions') }}"
+                 data-field-prefix="field-ckanext.fedorkg.llm.questions."
+                 data-msg-working="{{ _('Translating ...') }}"
+                 data-msg-no-source="{{ _('Enter questions for the default language first.') }}"
+                 data-msg-confirm="{{ _('This language already has questions. Replace them with a suggested translation?') }}"
+                 data-msg-done="{{ _('A translation has been suggested. Please, review it carefully and click \"Update\" to save it.') }}"
+                 data-msg-keywords="{{ _('Keywords in double quotes may have been changed in line(s): {lines}.') }}"
+                 data-msg-length="{{ _('Too long for the current limit in line(s): {lines}.') }}"
+                 data-msg-error="{{ _('The translation failed. Please, try again.') }}">
+                {% for locale in llm_locales %}
+                    {% call form.textarea('ckanext.fedorkg.llm.questions.' ~ locale.code, 'field-ckanext.fedorkg.llm.questions.' ~ locale.code, label=locale.label, value=locale.questions, placeholder=_('one question per line'), rows=6) %}
+                        {% if not locale.is_default %}
+                            <div class="fedorkg-translation-actions">
+                                <button type="button" class="btn btn-default btn-sm fedorkg-suggest-translation"
+                                        data-source-lang="{{ default_locale.code }}" data-target-lang="{{ locale.code }}"
+                                        {% if llm_translation_available %}
+                                            title="{{ _('Translate the questions of the default language into this language using the LLM. The result is not saved until you click \"Update\".') }}"
+                                        {% else %}
+                                            disabled title="{{ _('Set an OpenAI API key and an LLM model in the LDMAsk section above to enable translation suggestions.') }}"
+                                        {% endif %}>{% trans %}Suggest translation{% endtrans %}</button>
+                                <div class="fedorkg-translation-status" id="fedorkg-translation-status-{{ locale.code }}" role="status" aria-live="polite"></div>
+                            </div>
+                        {% endif %}
+                    {% endcall %}
+                {% endfor %}
+            </div>
             <input type="hidden" name="action" value="llm_questions">
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary" title="{% trans %}Set example questions{% endtrans %}">{% trans %}Update{% endtrans %}</button>

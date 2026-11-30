@@ -19,3 +19,11 @@
   color: #055160;
   border-bottom: 1px solid #b6effb;
 }
+
+.fedorkg-translation-actions {
+  margin-top: 0.5rem;
+}
+
+.fedorkg-translation-status:not(:empty) {
+  margin-top: 0.5rem;
+}

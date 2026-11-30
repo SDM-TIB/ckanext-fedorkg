@@ -26,3 +26,8 @@ admin-css:
   output: fedorkg/%(version)s_fedorkg_admin.css
   contents:
     - css/fedorkg-admin.css
+
+admin-js:
+  output: fedorkg/%(version)s_fedorkg_admin.js
+  contents:
+    - js/fedorkg-admin.js

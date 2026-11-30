@@ -9,11 +9,13 @@ from DeTrusty.Decomposer import Decomposer
 from DeTrusty.Molecule.MTCreation import Endpoint, _accessible_endpoints
 from ckan.common import request, config
 from ckan.plugins import toolkit
+from flask import jsonify
 from ckanext.fedorkg.helpers import (
     require_access, validate_model_name, LLM_API_KEY_KEY, get_api_key,
     LLM_QUESTIONS_KEY, LLM_MAX_QUESTION_LENGTH_KEY, LLM_MAX_QUESTIONS,
     MIN_MAX_QUESTION_LENGTH, MAX_MAX_QUESTION_LENGTH, get_max_question_length,
-    get_example_questions, parse_example_questions
+    get_all_example_questions, get_editable_example_questions, get_offered_locales, load_example_questions,
+    parse_example_questions, translate_questions, check_translation
 )
 from ckanext.fedorkg.metadata import SEMSD_PATH, MetadataConfig
 from ckanext.fedorkg.model.crud import NewsQuery
@@ -45,6 +47,43 @@ class FedORKGController:
         toolkit.enqueue_job(add_kg_to_federation, [kg], title=f'Adding {kg} to federation')
         toolkit.h.flash_notice(toolkit._('Your request has been added to the job queue. Check the FedORKG news feed for updates on the task.'))
         return h.helper_functions.redirect_to(h.url_for('fedorkg_admin.admin'))
+
+    @staticmethod
+    @require_access('fedorkg_admin')
+    def translate_example_questions():
+        """Suggest a translation of example questions; nothing is saved."""
+        payload = request.get_json(silent=True) or {}
+        locales = {locale['code']: locale for locale in get_offered_locales()}
+        source = locales.get(payload.get('source_lang'))
+        target = locales.get(payload.get('target_lang'))
+        if source is None or target is None or source is target:
+            return jsonify({'error': toolkit._('Invalid source or target language.')}), 400
+
+        questions = parse_example_questions(payload.get('questions'))
+        if len(questions) == 0:
+            return jsonify({'error': toolkit._('There are no questions to translate.')}), 400
+        if len(questions) > LLM_MAX_QUESTIONS:
+            return jsonify({'error': toolkit._('You can specify at most {max_questions} example questions.').format(
+                max_questions=LLM_MAX_QUESTIONS
+            )}), 400
+
+        api_key = get_api_key()
+        model = config.get(LLM_MODEL_KEY, '')
+        if api_key == '' or model == '':
+            return jsonify({'error': toolkit._('Missing OpenAI API key or LLM model. Please, set them in the LDMAsk section.')}), 400
+
+        try:
+            translated = translate_questions(questions, source['name'], target['name'], api_key, model)
+        except ValueError:
+            return jsonify({'error': toolkit._('The LLM returned an unexpected response. Please, try again.')}), 502
+        except Exception as err:
+            logger.warning('Translating the example questions failed: %s', err)
+            return jsonify({'error': toolkit._('The translation failed. Please, try again.')}), 502
+
+        return jsonify({
+            'questions': translated,
+            'warnings': check_translation(questions, translated, get_max_question_length())
+        })
 
     @staticmethod
     @require_access('fedorkg_admin')
@@ -126,26 +165,38 @@ class FedORKGController:
                     })
                     toolkit.h.flash_success(toolkit._('New LLM configuration set successfully.'))
             elif action == 'llm_questions':
-                questions = parse_example_questions(request.form.get(LLM_QUESTIONS_KEY, '').replace('\r\n', '\n'))
+                locales = get_offered_locales()
+                existing = load_example_questions()
                 max_length = get_max_question_length()
-                too_long = [q for q in questions if len(q) > max_length]
-                if too_long:
-                    error = True
-                    toolkit.h.flash_error(toolkit._('Questions can have at most {max_length} characters. The following question is too long: {question}').format(
-                        max_length=max_length,
-                        question=too_long[0]
-                    ))
-                elif len(questions) > LLM_MAX_QUESTIONS:
-                    error = True
-                    toolkit.h.flash_error(toolkit._('You can specify at most {max_questions} example questions.').format(
-                        max_questions=LLM_MAX_QUESTIONS
-                    ))
+                # keep the questions of languages that are currently not offered; they cannot be edited here
+                offered = {locale['code'] for locale in locales}
+                stored = {code: questions for code, questions in existing.items() if code not in offered} \
+                    if isinstance(existing, dict) else {}
+
+                for locale in locales:
+                    questions = parse_example_questions(
+                        request.form.get(f'{LLM_QUESTIONS_KEY}.{locale["code"]}', '').replace('\r\n', '\n')
+                    )
+                    too_long = [q for q in questions if len(q) > max_length]
+                    if too_long:
+                        error = True
+                        toolkit.h.flash_error('{}: {}'.format(locale['label'], toolkit._('Questions can have at most {max_length} characters. The following question is too long: {question}').format(
+                            max_length = max_length,
+                            question = too_long[0]
+                        )))
+                    elif len(questions) > LLM_MAX_QUESTIONS:
+                        error = True
+                        toolkit.h.flash_error('{}: {}'.format(locale['label'], toolkit._('You can specify at most {max_questions} example questions.').format(
+                            max_questions = LLM_MAX_QUESTIONS
+                        )))
+                    elif questions:
+                        stored[locale['code']] = questions
 
                 if not error:
                     logic.get_action(u'config_option_update')({
                         u'user': toolkit.c.user
                     }, {
-                        LLM_QUESTIONS_KEY: json.dumps(questions, ensure_ascii=False)
+                        LLM_QUESTIONS_KEY: json.dumps(stored, ensure_ascii=False) if stored else '[]'  # no questions at all: no examples are shown
                     })
                     toolkit.h.flash_success(toolkit._('The example questions have been updated successfully.'))
             elif action == 'llm_max_question_length':
@@ -168,7 +219,7 @@ class FedORKGController:
                     })
                     toolkit.h.flash_success(toolkit._('The maximum question length has been set successfully.'))
                     # the example questions are clickable, so too long ones would be rejected by the server
-                    too_long = [q for q in get_example_questions() if len(q) > max_length]
+                    too_long = [q for q in get_all_example_questions() if len(q) > max_length]
                     if too_long:
                         toolkit.h.flash_notice(toolkit._('{count} example question(s) exceed the new limit and cannot be asked. Please, shorten or remove them.').format(
                             count = len(too_long)
@@ -185,7 +236,11 @@ class FedORKGController:
                                   'timeout': config.get(QUERY_TIMEOUT_KEY),
                                   'llm_model': config.get(LLM_MODEL_KEY),
                                   'llm_api_key': get_api_key(),
-                                  'llm_questions': '\n'.join(get_example_questions()),
+                                  'llm_locales': [
+                                      dict(locale, questions='\n'.join(get_editable_example_questions(locale['code'])))
+                                      for locale in get_offered_locales()
+                                  ],
+                                  'llm_translation_available': get_api_key() != '' and config.get(LLM_MODEL_KEY, '') != '',
                                   'llm_max_questions': LLM_MAX_QUESTIONS,
                                   'llm_max_question_length': get_max_question_length(),
                                   'llm_max_question_length_min': MIN_MAX_QUESTION_LENGTH,

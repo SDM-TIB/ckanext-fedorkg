@@ -40,7 +40,7 @@ def query_editor():
                               'llm_url': toolkit.url_for('fedorkg.llm'),
                               'llm_model': config.get(LLM_MODEL_KEY, ''),
                               'llm_api_key_set': len(get_api_key()) > 0,
-                              'llm_questions': get_example_questions(),
+                              'llm_questions': get_example_questions(toolkit.h.lang()),
                               'llm_max_question_length': get_max_question_length,
                               'sparql_url': toolkit.url_for('fedorkg.sparql'),
                           })
@@ -101,6 +101,7 @@ fedorkg.add_url_rule('/llm', view_func=llm, methods=['POST'])
 admin_bp.add_url_rule('/fedorkg', view_func=FedORKGController.admin, methods=['GET', 'POST'])
 admin_bp.add_url_rule('/fedorkg/delete_kg/<kg>', view_func=FedORKGController.delete_kg, methods=['POST'])
 admin_bp.add_url_rule('/fedorkg/add_kg', view_func=FedORKGController.add_kg, methods=['POST'])
+admin_bp.add_url_rule('/fedorkg/translate_example_questions', view_func=FedORKGController.translate_example_questions, methods=['POST'])
 admin_bp.add_url_rule('/fedorkg/reset_llm_questions', view_func=FedORKGController.reset_llm_questions, methods=['POST'])
 
 
